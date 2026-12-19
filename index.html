@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>پنل مدیریت Grammy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css?v=2">
+</head>
+<body class="admin-body">
+
+  <!-- ---------- LOGIN (email + password) ---------- -->
+  <main class="admin-gate" id="gate" hidden>
+    <form class="gate-card" id="gate-form" autocomplete="on">
+      <h1>ورود به پنل مدیریت</h1>
+      <p>ایمیل و رمز ورود خود را وارد کنید.</p>
+      <label class="field">
+        <span>ایمیل</span>
+        <input type="email" id="gate-email" autocomplete="username" required>
+      </label>
+      <label class="field">
+        <span>رمز ورود</span>
+        <input type="password" id="gate-pass" autocomplete="current-password" required>
+      </label>
+      <button type="submit" class="btn">ورود</button>
+      <p class="admin-msg" id="gate-msg" role="alert"></p>
+    </form>
+  </main>
+
+  <!-- ---------- SETUP NOTICE (database not connected yet) ---------- -->
+  <main class="admin-gate" id="setup" hidden>
+    <div class="gate-card">
+      <h1>پایگاه داده وصل نیست</h1>
+      <p>آدرس Supabase و کلید anon را در فایل <strong>js/config.js</strong> وارد کنید.</p>
+    </div>
+  </main>
+
+  <!-- ---------- DASHBOARD ---------- -->
+  <main class="admin" id="panel" hidden>
+    <header class="admin-head">
+      <div>
+        <h1>پنل مدیریت Grammy</h1>
+        <p class="admin-head__note">
+          هر تغییر فوراً در پایگاه داده ذخیره می‌شود و برای همه مهمانان دیده می‌شود.
+          (مهمانان بعد از باز کردن دوباره صفحهٔ سایت، مقدار جدید را می‌بینند.)
+        </p>
+      </div>
+      <div class="admin-head__tools">
+        <a class="btn btn--ghost" id="site-link" href="#" target="_blank" rel="noopener" hidden>مشاهده سایت</a>
+        <button type="button" class="btn btn--ghost" id="btn-logout">خروج</button>
+      </div>
+    </header>
+    <p class="admin-msg is-ok" id="mode-note" hidden></p>
+
+    <section class="admin-section" aria-labelledby="rooms-title">
+      <h2 id="rooms-title">وضعیت اتاق‌ها</h2>
+      <p class="admin-section__hint">تعداد تخت‌های پر را وارد کنید و «اعمال روی نقشه» را بزنید.</p>
+      <div class="tiles" id="rooms"></div>
+    </section>
+
+    <section class="admin-section" aria-labelledby="prices-title">
+      <h2 id="prices-title">قیمت‌ها</h2>
+      <p class="admin-section__hint">قیمت هر بخش را تغییر دهید و «اعمال قیمت» را بزنید.</p>
+      <div class="tiles" id="prices"></div>
+
+      <label class="toggle">
+        <input type="checkbox" id="show-private">
+        <span>نمایش اتاق‌های خصوصی در سایت</span>
+      </label>
+    </section>
+
+    <footer class="admin-actions">
+      <p class="admin-msg" id="status" role="status"></p>
+    </footer>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
